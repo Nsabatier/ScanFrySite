@@ -454,3 +454,8 @@ h1, h2 {
   .hero { padding-top: 28px; }
   .section { padding-block: 40px; }
 }
+
+a.badge:hover,
+a.badge:focus-visible {
+  filter: brightness(1.08);
+}

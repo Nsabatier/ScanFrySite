@@ -18,8 +18,8 @@ politique de confidentialité, en français (racine) et en anglais (`en/`).
 
 ## À mettre à jour
 
-- **Sortie sur l'App Store** : remplacer « Bientôt sur l'App Store » par le lien
-  `https://apps.apple.com/app/id6802007920` dans `index.html` et `en/index.html`.
+- **Lien App Store** : `https://apps.apple.com/app/id6802007920` (bouton de l'accueil FR/EN
+  et bannière Safari `apple-itunes-app` sur les deux pages d'accueil).
 - **Confidentialité** : relire `privacy.html` à chaque version de l'app ; le texte
   source est dans `AppStore/<version>/metadata/*/privacy.md` du projet iOS.
 - **Domaine** : `scanfry.com` (Hover), fichier `CNAME` à conserver. Configuration DNS :
