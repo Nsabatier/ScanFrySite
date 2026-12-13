@@ -3,10 +3,17 @@
 Site statique de l'application iPhone **ScanFry** : présentation, assistance et
 politique de confidentialité, en français (racine) et en anglais (`en/`).
 
-- HTML et CSS uniquement, sans JavaScript ni outil de construction
+- HTML, CSS et JavaScript pour l’agrandissement des captures, sans outil de construction
 - publié sur https://scanfry.com/ ; chemins relatifs, donc aussi lisible
   en local en ouvrant `index.html`
 - clair et sombre selon le réglage de l'appareil
+
+## Fichiers utiles
+
+- `index.html` et `en/index.html` contiennent les deux accueils et l’historique des versions, sans dates.
+- `assets/home.css` et `assets/home.js` gèrent les accueils. Les pages d’assistance et de confidentialité utilisent `assets/styles.css`.
+- `assets/fr/` et `assets/en/` contiennent les captures iPhone. Les exemples de Scanner et Convertir doivent correspondre aux unités de chaque capture.
+- `assets/fonts.css` charge les polices hébergées sur le site. Leurs licences accompagnent les fichiers dans `assets/fonts/`.
 
 ## Adresses à renseigner dans App Store Connect
 
