@@ -382,7 +382,7 @@ h1 em{letter-spacing:-.045em}
 .shot .zoom:hover span,.shot .zoom:focus-visible span{opacity:1}
 .shot .phone{border-radius:16% / 7.65%}
 .shot .phone img,.shot .phone .zoom{border-radius:14% / 6.5%}
-.shot .phone img{aspect-ratio:auto}
+.shot .phone img{aspect-ratio:980/2129}
 .more{padding-block:70px 84px;border-top:1px solid var(--border);text-align:center}
 .more h2{font-size:clamp(44px,6vw,62px);letter-spacing:-.02em;margin-bottom:42px}
 .companions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%}
