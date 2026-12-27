@@ -77,9 +77,17 @@ footer nav{font-size:14px;color:var(--muted)}
 dialog{background:transparent;color:#fff;border:0;padding:0;max-width:none;max-height:none;overflow:visible}
 dialog::backdrop{background:#060607ed;backdrop-filter:blur(16px)}
 html:has(dialog[open]){overflow:hidden}
-dialog figure{text-align:center}
-dialog img{max-width:78vw;max-height:80vh;max-height:80dvh;width:auto;margin:auto;border-radius:14px;box-shadow:0 16px 30px #0003}
-dialog figcaption{font-size:15px;line-height:1.4;color:#fff;max-width:76vw;margin:16px auto 0}
+dialog figure{
+  display:grid;
+  grid-template-rows:minmax(0,1fr) auto;
+  gap:16px;
+  width:min(76vw,680px);
+  height:90vh;
+  height:90dvh;
+  text-align:center;
+}
+dialog img{max-width:100%;max-height:100%;width:auto;margin:auto;border-radius:14px;box-shadow:0 16px 30px #0003}
+dialog figcaption{font-size:15px;line-height:1.4;color:#fff;text-wrap:balance}
 dialog button{position:fixed;display:grid;place-items:center;padding:11px;background:#272728;border:1px solid #fff3;border-radius:100%}
 dialog button:hover{background:#444}
 dialog .exit{right:3vw;top:3vh}
@@ -116,15 +124,18 @@ dialog .next{right:3vw}
   .version p{margin:0 0 22px;font-size:16px}
   .end{padding:55px 0}.end p{font-size:16px}
   footer .wrap{flex-direction:column-reverse;align-items:center;text-align:center;padding:26px 0}footer nav{gap:19px}
-  dialog img{max-height:68vh;max-height:68dvh;max-width:94vw}dialog{margin-top:11vh;margin-top:11dvh}
-  dialog .prev,dialog .next{top:auto;bottom:3vh}dialog .prev{left:calc(50vw - 56px)}dialog .next{right:calc(50vw - 56px)}
-  dialog .exit{top:2vh;right:4vw}dialog figcaption{font-size:13px;max-width:91vw;margin-top:10px}
+  dialog figure{gap:10px}
+  dialog figcaption{font-size:13px}
+}
+@media(max-width:760px) and (orientation:portrait){
+  dialog figure{width:91vw;height:calc(100vh - 144px);height:calc(100dvh - 144px)}
+  dialog .prev,dialog .next{top:auto;bottom:14px}dialog .prev{left:calc(50vw - 56px)}dialog .next{right:calc(50vw - 56px)}
+  dialog .exit{top:14px;right:4vw}
 }
 @media(max-width:490px){.hero .explore{display:none}.lead{max-width:370px}}
 @media(max-width:385px){header .wrap{gap:9px}.brand{font-size:16px}.brand img{width:30px;height:30px}.trust{font-size:11.5px}header nav{font-size:12px}}
 @media(max-width:350px){header nav{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-.lead,
 @media(min-width:761px) and (max-width:848px){.actions .explore{display:none}}
 :root{--bg:#fcf8f2;--alt:#f4ebdf;--ink:#261e19;--muted:#584b40;--sub:#69594c;--tint:#f3ebdf;--line:#58351d29;--accent:#aa4921;--action:#281d17;--sans:"DM Sans",-apple-system,BlinkMacSystemFont,sans-serif;--display:"Instrument Serif",Georgia,serif}
 .brand{font-size:26px;letter-spacing:-.065em}.brand img,.end img{box-shadow:0 1px 5px #5b220e12,0 0 0 1px var(--line)}
@@ -246,18 +257,23 @@ h1 em{letter-spacing:-.045em}
   font-size: 26px;
   line-height: 1.05;
 }
-.label .weight {
+.label .method {
   font-family: var(--mono);
   font-size: 12px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.02em;
   margin-top: 8px;
 }
-.label .bars {
-  margin-top: 12px;
-  height: 26px;
-  background: repeating-linear-gradient(90deg, #3b2a1e 0 2px, transparent 2px 4px, #3b2a1e 4px 5px, transparent 5px 8px);
-  opacity: 0.85;
+.label b { font-size: 17px; font-weight: 650; white-space: nowrap; }
+.example {
+  color: var(--copper-text);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  text-decoration-thickness: 1px;
+  cursor: zoom-in;
 }
+.example:hover { text-decoration-thickness: 2px; }
+.shot figcaption { margin-top: 20px; font-size: 15px; font-weight: 600; text-align: center; }
+.shot figcaption .example { padding: 10px 0; }
 .label::before,
 .label::after,
 .label .corners::before,
@@ -396,9 +412,6 @@ h1 em{letter-spacing:-.045em}
   .chapter,.chapter.reverse{gap:4.5%}
   .chapter{grid-template-columns:minmax(0,1fr) 31%}
   .chapter.reverse{grid-template-columns:31% minmax(0,1fr)}
-  .chapter .flow{gap:11px}
-  .chapter .chip>div{padding-inline:11px}
-  .chapter .chip b{font-size:28px}
   .chapter .label{min-width:0;padding:13px 15px}
   .chapter .name{font-size:23px}
   .chapters .chapter h2{font-size:50px}
@@ -419,6 +432,12 @@ h1 em{letter-spacing:-.045em}
   .companions h3{font-size:32px}
   .companions .shot{width:min(65%,220px)}
   .more h2{margin-bottom:32px}
+}
+@media(min-width:561px) and (max-width:1030px){
+  .chapter .flow{gap:10px}
+  .chapter .chip>div{padding-inline:10px}
+  .chapter .chip b{font-size:28px}
+  .chapter .chip small{letter-spacing:.055em}
 }
 @media(max-width:390px){
   .chapter .steps{font-size:15px;max-width:100%}

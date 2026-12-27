@@ -15,6 +15,28 @@ politique de confidentialité, en français (racine) et en anglais (`en/`).
 - `assets/fr/` et `assets/en/` contiennent les captures iPhone. Les exemples de Scanner et Convertir doivent correspondre aux unités de chaque capture.
 - `assets/fonts.css` charge les polices hébergées sur le site. Leurs licences accompagnent les fichiers dans `assets/fonts/`.
 
+## Captures de la version 1.3
+
+Chaque langue utilise huit captures WebP de 980 × 2 129 pixels.
+L’accueil, les aliments, le convertisseur, le minuteur et le réglage du poids
+proviennent des captures iPhone de la fiche App Store. Pour le poids, utiliser
+la capture du rôti de porc. Pour le site anglais, utiliser la série en-US.
+
+Les trois autres écrans montrent des frites surgelées. Sur le simulateur
+iPhone 18 Pro Max, lancer la version Debug avec `--design-preview-result`,
+`--design-preview-category=frites_surgelees`, `--design-preview-weight=1000`
+et `--design-preview-instructions=…`. Passer la consigne entière dans un seul argument.
+
+| Fichier | Français (fr_FR) | Anglais (en_US) |
+| --- | --- | --- |
+| `result.webp` | Airfryer 190 °C 17 min. Secouer à mi-cuisson. | Air fryer 375 °F for 17 min. Shake halfway through. |
+| `oven.webp` | Four traditionnel : 200 °C, 20 min. Secouer à mi-cuisson. | Conventional oven: 400 °F for 20 min. Shake halfway through. |
+| `sources.webp` | Même consigne de four avec `--design-preview-sources` | Même consigne de four avec `--design-preview-sources` |
+
+Vérifier la température et la durée sur la fiche avant de reporter les valeurs
+dans le schéma, les légendes et les textes alternatifs. Le lien sous la capture
+du four ouvre le comparatif. Le widget ouvre la fiche des consignes airfryer.
+
 ## Adresses à renseigner dans App Store Connect
 
 | Champ | Français | Anglais |

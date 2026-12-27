@@ -1,5 +1,5 @@
 const modal = document.querySelector('dialog');
-const photos = [...document.querySelectorAll('.zoom')];
+const photos = [...document.querySelectorAll('a[data-caption]')];
 const image = modal.querySelector('img');
 let current = 0;
 function display(index) {
@@ -9,6 +9,7 @@ function display(index) {
   image.alt = item.dataset.caption;
   modal.querySelector('figcaption').textContent = image.alt;
 }
+if (modal.showModal) photos.forEach(link => link.setAttribute('aria-haspopup', 'dialog'));
 photos.forEach((link, index) => link.addEventListener('click', event => {
   if (!modal.showModal || event.metaKey || event.ctrlKey || event.shiftKey) return;
   event.preventDefault();
